@@ -1,109 +1,587 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faf8f3">
-    <meta name="description" content="Explore the Graham Bar and Musubi Bites menu, with sweet Graham Bar flavors and savory Musubi favorites.">
-    <title>Graham Bar and Musubi Bites | Menu</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Order graham treats and musubi bites from Graham Bar and Musubi Bites."
+    />
+    <title>Graham Bar &amp; Musubi Bites | Menu &amp; Orders</title>
+    <link rel="icon" type="image/jpeg" href="assets/musubi-bites-logo.jpg" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ["DM Sans", "sans-serif"],
-              display: ["Playfair Display", "serif"]
-            },
-            colors: {
-              cream: "#faf8f3",
-              ink: "#252820",
-              olive: "#59633c"
-            }
-          }
+    <style>
+      body {
+        background-image:
+          linear-gradient(rgba(255, 250, 242, 0.9), rgba(255, 250, 242, 0.9)),
+          url("assets/menu-background.svg");
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      :focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+      @media print {
+        body {
+          background-image: none;
         }
-      };
-    </script>
+        body * {
+          visibility: hidden !important;
+        }
+        #customer-receipt,
+        #customer-receipt * {
+          visibility: visible !important;
+        }
+        #customer-receipt {
+          display: block !important;
+          position: fixed;
+          inset: 0;
+          max-width: 720px;
+          margin: auto;
+          border: 0;
+          box-shadow: none;
+        }
+      }
+    </style>
   </head>
-  <body class="min-h-screen bg-cream font-sans text-ink antialiased">
-    <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
-      <a href="#" class="inline-flex items-center gap-3 font-display text-lg font-bold leading-tight sm:text-xl" aria-label="Graham Bar and Musubi Bites home">
-        <img src="assets/musubi-bites-logo.jpg" alt="" class="h-12 w-12 rounded-full object-cover">
-        <span>Graham Bar <span class="text-olive">and</span> Musubi Bites</span>
-      </a>
-      <nav class="flex items-center gap-3">
-        <a href="#menu" class="rounded-full border border-ink/15 px-4 py-2 text-sm font-semibold transition hover:border-olive hover:text-olive">
-          Our menu
+  <body class="min-h-screen bg-[#fffaf2] text-stone-900 antialiased">
+    <header class="border-b border-orange-100 bg-white/90">
+      <div
+        class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-y-3 px-5 py-4 sm:px-8"
+      >
+        <a
+          href="#home"
+          class="order-1 flex items-center gap-3"
+          aria-label="Graham Bar and Musubi Bites home"
+        >
+          <img
+            src="assets/musubi-bites-logo.jpg"
+            alt=""
+            class="h-12 w-12 rounded-full border border-orange-100 object-cover"
+          />
+          <span>
+            <span class="block text-base font-extrabold tracking-tight text-emerald-950 sm:text-lg">
+              Graham Bar <span class="text-orange-500">&amp;</span>
+            </span>
+            <span class="block text-xs font-medium tracking-wide text-stone-500">MUSUBI BITES</span>
+          </span>
         </a>
-        <a href="order.html" class="rounded-full bg-olive px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink">
-          Order now
-        </a>
-      </nav>
+        <nav
+          aria-label="Main navigation"
+          class="order-3 flex w-full items-center gap-1 border-t border-orange-100 pt-3 md:order-2 md:w-auto md:border-0 md:pt-0"
+        >
+          <a href="#home" class="rounded-full px-3 py-2 text-sm font-semibold text-stone-700 transition hover:bg-orange-50 hover:text-emerald-900">Home</a>
+          <a href="#menu" class="rounded-full px-3 py-2 text-sm font-semibold text-stone-700 transition hover:bg-orange-50 hover:text-emerald-900">View menu &amp; prices</a>
+          <a href="#order" class="rounded-full px-3 py-2 text-sm font-semibold text-stone-700 transition hover:bg-orange-50 hover:text-emerald-900">Your order</a>
+        </nav>
+        <button
+          id="owner-view-toggle"
+          type="button"
+          class="order-2 rounded-full border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:border-emerald-800 hover:text-emerald-900 md:order-3"
+          aria-controls="inventory"
+          aria-expanded="false"
+        >
+          Owner view
+        </button>
+      </div>
     </header>
 
-    <main>
+    <main class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14">
       <section
-        class="px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-20"
-        style="background-image: linear-gradient(rgba(250, 248, 243, .38), rgba(250, 248, 243, .48)), url('assets/menu-background.svg'); background-size: cover; background-position: center;"
+        id="home"
+        class="overflow-hidden rounded-3xl bg-emerald-950 px-6 py-10 text-white sm:px-10 sm:py-14"
+        aria-labelledby="welcome-title"
       >
-        <div class="mx-auto max-w-6xl">
-          <div class="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
-            <p class="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-olive">A little something delicious</p>
-            <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl md:text-6xl">Graham Bar and Musubi Bites</h1>
-            <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-ink/65 sm:text-lg">
-              Sweet, creamy Graham Bars and savory Musubi Bites. Simple favorites, made to brighten your day.
-            </p>
-          </div>
-
-          <div id="menu" class="grid gap-5 md:grid-cols-2 md:gap-6">
-            <article class="flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <div class="flex flex-1 flex-col p-6 sm:p-8">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-olive">Sweet favorite</p>
-                    <h2 class="font-display text-2xl font-bold sm:text-3xl">Graham Bar</h2>
-                  </div>
-                </div>
-                <p class="mt-4 flex-1 leading-7 text-ink/65">
-                  Creamy, chilled layers with a comforting graham crunch. Pick your favorite:
-                </p>
-                <ul class="mt-5 space-y-3 border-t border-ink/10 pt-4" aria-label="Graham Bar flavors and prices">
-                  <li class="flex items-center justify-between gap-4 text-sm"><span>Classic Graham Bar</span><span class="font-bold text-olive">₱35</span></li>
-                  <li class="flex items-center justify-between gap-4 text-sm"><span>Choco Graham Bar</span><span class="font-bold text-olive">₱40</span></li>
-                  <li class="flex items-center justify-between gap-4 text-sm"><span>Ube Graham Bar</span><span class="font-bold text-olive">₱45</span></li>
-                </ul>
-              </div>
-            </article>
-
-            <article class="flex flex-col overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <div class="flex flex-1 flex-col p-6 sm:p-8">
-                <div class="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-olive">Savory favorite</p>
-                    <h2 class="font-display text-2xl font-bold sm:text-3xl">Musubi Bites</h2>
-                  </div>
-                </div>
-                <p class="mt-4 flex-1 leading-7 text-ink/65">
-                  Seasoned rice with satisfying savory flavors. Choose a tasty bite:
-                </p>
-                <ul class="mt-5 space-y-3 border-t border-ink/10 pt-4" aria-label="Musubi flavors and prices">
-                  <li class="flex items-center justify-between gap-4 text-sm"><span>Classic Spam Musubi</span><span class="font-bold text-olive">₱50</span></li>
-                  <li class="flex items-center justify-between gap-4 text-sm"><span>Teriyaki Spam Musubi</span><span class="font-bold text-olive">₱55</span></li>
-                  <li class="flex items-center justify-between gap-4 text-sm"><span>Cheesy Spam Musubi</span><span class="font-bold text-olive">₱60</span></li>
-                </ul>
-              </div>
-            </article>
-          </div>
-
+        <div class="max-w-2xl">
+          <p class="text-sm font-bold uppercase tracking-[0.2em] text-orange-300">
+            Made fresh, made with love
+          </p>
+          <h1 id="welcome-title" class="mt-3 text-4xl font-black tracking-tight sm:text-5xl">
+            A little bite of <span class="text-orange-300">happy.</span>
+          </h1>
+          <p class="mt-4 max-w-xl text-base leading-7 text-emerald-100 sm:text-lg">
+            Sweet graham favorites and savory musubi bites, ready for your next snack break.
+          </p>
+          <a
+            href="#menu"
+            class="mt-7 inline-flex min-h-11 items-center rounded-full bg-orange-400 px-6 text-sm font-bold text-emerald-950 transition hover:bg-orange-300"
+          >
+            View menu &amp; prices <span class="ml-2" aria-hidden="true">↓</span>
+          </a>
         </div>
       </section>
+
+      <div
+        id="app-message"
+        class="mt-6 hidden rounded-xl border px-4 py-3 text-sm"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <section id="menu" class="mt-12" aria-labelledby="menu-title">
+        <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.16em] text-orange-600">Good food, good mood</p>
+            <h2 id="menu-title" class="mt-1 text-3xl font-extrabold tracking-tight text-emerald-950">
+              Menu &amp; prices
+            </h2>
+          </div>
+          <p class="text-sm text-stone-500">Prices are shown in Philippine pesos. Select a quantity to order.</p>
+        </div>
+        <div
+          id="menu-items"
+          class="mt-6 grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        ></div>
+      </section>
+
+      <div id="order-inventory-grid" class="mx-auto mt-12 grid w-full max-w-3xl gap-8">
+        <section
+          id="order"
+          class="rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8"
+          aria-labelledby="order-title"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-sm font-bold uppercase tracking-[0.16em] text-orange-600">Almost yours</p>
+              <h2 id="order-title" class="mt-1 text-2xl font-extrabold text-emerald-950">Your order</h2>
+            </div>
+            <span id="cart-count" class="rounded-full bg-orange-100 px-3 py-1 text-sm font-bold text-orange-800">0 items</span>
+          </div>
+          <div id="cart-items" class="mt-5 divide-y divide-stone-100"></div>
+          <div id="cart-empty" class="mt-5 rounded-2xl bg-stone-50 px-4 py-6 text-center text-sm text-stone-500">
+            Your order is empty. Pick something delicious from the menu.
+          </div>
+          <div class="mt-5 flex items-center justify-between border-t border-stone-200 pt-5">
+            <span class="font-semibold text-stone-700">Total</span>
+            <span id="order-total" class="text-2xl font-extrabold text-emerald-950">₱0.00</span>
+          </div>
+          <form id="checkout-form" class="mt-5 space-y-4">
+            <div>
+              <label for="customer-name" class="mb-1.5 block text-sm font-semibold text-stone-700">Customer name</label>
+              <input
+                id="customer-name"
+                name="customerName"
+                type="text"
+                autocomplete="name"
+                maxlength="80"
+                required
+                class="min-h-11 w-full rounded-lg border border-stone-200 px-3 text-sm focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
+                placeholder="Name for the order"
+              />
+            </div>
+            <div>
+              <label for="customer-contact" class="mb-1.5 block text-sm font-semibold text-stone-700">Contact number</label>
+              <input
+                id="customer-contact"
+                name="customerContact"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="20"
+                pattern="[0-9+ \-]{7,20}"
+                title="Enter a valid phone number."
+                required
+                class="min-h-11 w-full rounded-lg border border-stone-200 px-3 text-sm focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
+                placeholder="e.g. 09xx xxx xxxx"
+              />
+            </div>
+            <div>
+              <label for="fulfillment-method" class="mb-1.5 block text-sm font-semibold text-stone-700">Delivery or pickup</label>
+              <select
+                id="fulfillment-method"
+                name="fulfillmentMethod"
+                required
+                class="min-h-11 w-full rounded-lg border border-stone-200 bg-white px-3 text-sm focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
+              >
+                <option value="Pickup">Pick up</option>
+                <option value="Delivery">Delivery</option>
+              </select>
+            </div>
+            <div id="delivery-address-fields" hidden>
+              <label for="delivery-address" class="mb-1.5 block text-sm font-semibold text-stone-700">Complete delivery address</label>
+              <textarea
+                id="delivery-address"
+                name="deliveryAddress"
+                autocomplete="street-address"
+                rows="3"
+                maxlength="300"
+                class="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
+                placeholder="House/building, street, barangay, city, and province"
+              ></textarea>
+            </div>
+            <p id="pickup-instructions" class="rounded-lg bg-orange-50 px-3 py-2 text-sm leading-5 text-stone-600">
+              We’ll contact you to confirm a pickup time and handoff location.
+            </p>
+            <div>
+              <label for="payment-method" class="mb-1.5 block text-sm font-semibold text-stone-700">Payment method</label>
+              <select
+                id="payment-method"
+                name="paymentMethod"
+                required
+                class="min-h-11 w-full rounded-lg border border-stone-200 bg-white px-3 text-sm focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20"
+              >
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+                <option value="Maya">Maya</option>
+              </select>
+            </div>
+            <button
+              id="place-order"
+              type="submit"
+              disabled
+              class="min-h-12 w-full rounded-xl bg-emerald-900 px-5 font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-stone-300"
+            >
+              Place your order
+            </button>
+            <p class="text-center text-xs text-stone-500">Payment is not processed online. Confirm payment at handoff.</p>
+          </form>
+        </section>
+
+        <section
+          id="inventory"
+          hidden
+          class="rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8"
+          aria-labelledby="inventory-title"
+        >
+          <p class="text-sm font-bold uppercase tracking-[0.16em] text-orange-600">Keep an eye on supplies</p>
+          <h2 id="inventory-title" class="mt-1 text-2xl font-extrabold text-emerald-950">Inventory &amp; stock</h2>
+          <p class="mt-2 text-sm leading-6 text-stone-500">Check what’s available and add new stock as it comes in.</p>
+          <div id="inventory-items" class="mt-5 divide-y divide-stone-100"></div>
+        </section>
+      </div>
+
+      <section
+        id="customer-receipt"
+        hidden
+        class="mx-auto mt-10 max-w-2xl rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8"
+        aria-labelledby="receipt-title"
+      >
+        <div class="flex flex-col items-center border-b border-dashed border-stone-300 pb-6 text-center">
+          <img src="assets/musubi-bites-logo.jpg" alt="" class="h-20 w-20 rounded-full border border-orange-100 object-cover" />
+          <p class="mt-3 text-sm font-bold uppercase tracking-[0.16em] text-orange-600">Customer receipt</p>
+          <h2 id="receipt-title" class="mt-1 text-2xl font-extrabold text-emerald-950">Graham Bar &amp; Musubi Bites</h2>
+        </div>
+        <dl class="grid gap-3 border-b border-dashed border-stone-300 py-5 text-sm sm:grid-cols-2">
+          <div><dt class="text-stone-500">Order number</dt><dd id="receipt-order-number" class="mt-0.5 font-semibold text-stone-900"></dd></div>
+          <div><dt class="text-stone-500">Date</dt><dd id="receipt-date" class="mt-0.5 font-semibold text-stone-900"></dd></div>
+          <div><dt class="text-stone-500">Customer</dt><dd id="receipt-customer" class="mt-0.5 font-semibold text-stone-900"></dd></div>
+          <div><dt class="text-stone-500">Contact number</dt><dd id="receipt-contact" class="mt-0.5 font-semibold text-stone-900"></dd></div>
+          <div><dt class="text-stone-500">Payment method</dt><dd id="receipt-payment" class="mt-0.5 font-semibold text-stone-900"></dd></div>
+          <div><dt class="text-stone-500">Order type</dt><dd id="receipt-fulfillment" class="mt-0.5 font-semibold text-stone-900"></dd></div>
+          <div><dt class="text-stone-500">Payment status</dt><dd class="mt-0.5 font-semibold text-amber-700">Due at handoff</dd></div>
+          <div id="receipt-address-row" class="hidden sm:col-span-2">
+            <dt class="text-stone-500">Delivery address</dt>
+            <dd id="receipt-address" class="mt-0.5 whitespace-pre-line font-semibold text-stone-900"></dd>
+          </div>
+          <div id="receipt-pickup-row" class="hidden sm:col-span-2">
+            <dt class="text-stone-500">Pickup details</dt>
+            <dd class="mt-0.5 font-semibold text-stone-900">We’ll contact you to confirm a pickup time and handoff location.</dd>
+          </div>
+        </dl>
+        <div id="receipt-items" class="divide-y divide-stone-100"></div>
+        <div class="mt-5 flex items-center justify-between border-t border-stone-200 pt-5">
+          <span class="font-semibold text-stone-700">Order total</span>
+          <span id="receipt-total" class="text-2xl font-extrabold text-emerald-950"></span>
+        </div>
+        <p class="mt-4 text-center text-sm text-stone-500">Thank you for your order!</p>
+        <button id="print-receipt" type="button" class="mt-5 w-full rounded-xl bg-orange-400 px-5 py-3 font-bold text-emerald-950 transition hover:bg-orange-300 print:hidden">
+          Print customer receipt
+        </button>
+      </section>
+      <footer class="py-10 text-center text-sm text-stone-500">
+        Thanks for supporting Graham Bar &amp; Musubi Bites <span aria-hidden="true">♡</span>
+      </footer>
     </main>
 
-    <footer class="border-t border-ink/10 px-5 py-6 text-center text-sm text-ink/55 sm:px-8">
-      Graham Bar and Musubi Bites
-    </footer>
+    <script>
+      const products = [
+        { id: "classic-musubi", name: "Classic Spam Musubi", description: "Savory spam, rice, and nori in a satisfying bite.", category: "SPAM MUSUBI", price: 50, initialStock: 15 },
+        { id: "teriyaki-musubi", name: "Teriyaki Spam Musubi", description: "A sweet-savory teriyaki glazed favorite.", category: "SPAM MUSUBI", price: 55, initialStock: 10 },
+        { id: "cheesy-musubi", name: "Cheesy Spam Musubi", description: "Classic musubi with a cheesy twist.", category: "SPAM MUSUBI", price: 60, initialStock: 12 },
+        { id: "classic-graham", name: "Classic Graham Bar", description: "Creamy layers with a graham cracker crunch.", category: "GRAHAM BARS", price: 30, initialStock: 18 },
+        { id: "choco-graham", name: "Choco Graham Bar", description: "Chocolate and graham come together in a sweet bar.", category: "GRAHAM BARS", price: 35, initialStock: 12 },
+        { id: "ube-graham", name: "Ube Graham Bar", description: "A creamy ube take on a graham bar favorite.", category: "GRAHAM BARS", price: 45, initialStock: 10 },
+      ];
+      const storageKey = "grahambar-musubi-inventory-v1";
+      const defaultStock = Object.fromEntries(products.map((product) => [product.id, product.initialStock]));
+      let inventory = { ...defaultStock };
+      let cart = {};
+      const money = new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" });
+
+      const menuElement = document.getElementById("menu-items");
+      const cartElement = document.getElementById("cart-items");
+      const inventoryElement = document.getElementById("inventory-items");
+      const messageElement = document.getElementById("app-message");
+      const placeOrderButton = document.getElementById("place-order");
+      const checkoutForm = document.getElementById("checkout-form");
+      const receiptElement = document.getElementById("customer-receipt");
+      const inventorySection = document.getElementById("inventory");
+      const ownerViewToggle = document.getElementById("owner-view-toggle");
+      const orderInventoryGrid = document.getElementById("order-inventory-grid");
+
+      function showMessage(message, isError) {
+        messageElement.textContent = message;
+        messageElement.className =
+          "mt-6 rounded-xl border px-4 py-3 text-sm " +
+          (isError
+            ? "border-red-200 bg-red-50 text-red-800"
+            : "border-emerald-200 bg-emerald-50 text-emerald-900");
+      }
+
+      function loadInventory() {
+        try {
+          const saved = localStorage.getItem(storageKey);
+          if (saved === null) return;
+          const parsed = JSON.parse(saved);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            throw new Error("Saved stock data is invalid.");
+          }
+          for (const product of products) {
+            if (!Object.prototype.hasOwnProperty.call(parsed, product.id)) continue;
+            const quantity = parsed[product.id];
+            if (!Number.isSafeInteger(quantity) || quantity < 0) {
+              throw new Error("Saved stock data is invalid.");
+            }
+            inventory[product.id] = quantity;
+          }
+        } catch (error) {
+          inventory = { ...defaultStock };
+          showMessage("Saved inventory could not be read. Showing the sample starting stock.", true);
+          console.error("Could not load saved inventory:", error);
+        }
+      }
+
+      function saveInventory(nextInventory) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(nextInventory));
+        } catch (error) {
+          showMessage("Inventory could not be saved in this browser. Your changes were not applied.", true);
+          console.error("Could not save inventory:", error);
+          return false;
+        }
+        inventory = nextInventory;
+        return true;
+      }
+
+      function renderMenu() {
+        menuElement.innerHTML = products.map((product) => {
+          const stock = inventory[product.id];
+          const options = Array.from({ length: Math.min(10, stock) }, (_, index) =>
+            `<option value="${index + 1}">${index + 1}</option>`,
+          ).join("");
+          return `
+            <article class="flex flex-col rounded-2xl border border-orange-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <p class="text-[11px] font-bold tracking-[0.15em] text-orange-600">${product.category}</p>
+              <h3 class="mt-1 text-lg font-extrabold text-emerald-950">${product.name}</h3>
+              <p class="mt-1 min-h-10 text-sm leading-5 text-stone-500">${product.description}</p>
+              <div class="mt-4 flex items-center justify-between">
+                <span class="text-xl font-extrabold text-emerald-950">${money.format(product.price)}</span>
+                <span class="text-xs font-medium ${stock > 0 ? "text-stone-500" : "font-bold text-red-600"}">${stock > 0 ? "Available" : "Sold out"}</span>
+              </div>
+              <div class="mt-4 flex gap-2">
+                <label class="sr-only" for="quantity-${product.id}">Quantity of ${product.name}</label>
+                <select id="quantity-${product.id}" class="min-h-11 w-20 rounded-lg border border-stone-200 bg-white px-3 text-sm" ${stock === 0 ? "disabled" : ""}>
+                  ${stock > 0 ? options : '<option value="0">0</option>'}
+                </select>
+                <button type="button" data-add="${product.id}" class="min-h-11 flex-1 rounded-lg bg-emerald-900 px-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-stone-300" ${stock === 0 ? "disabled" : ""}>
+                  Add to order
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function renderCart() {
+        const cartProducts = products.filter((product) => cart[product.id] > 0);
+        const count = cartProducts.reduce((total, product) => total + cart[product.id], 0);
+        const total = cartProducts.reduce((sum, product) => sum + product.price * cart[product.id], 0);
+        document.getElementById("cart-count").textContent = `${count} ${count === 1 ? "item" : "items"}`;
+        document.getElementById("order-total").textContent = money.format(total);
+        document.getElementById("cart-empty").classList.toggle("hidden", cartProducts.length > 0);
+        placeOrderButton.disabled = cartProducts.length === 0;
+        cartElement.innerHTML = cartProducts.map((product) => `
+          <div class="flex items-center justify-between gap-3 py-3">
+            <div>
+              <p class="font-semibold text-stone-800">${product.name}</p>
+              <p class="mt-0.5 text-sm text-stone-500">${cart[product.id]} × ${money.format(product.price)}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-emerald-950">${money.format(product.price * cart[product.id])}</span>
+              <button type="button" data-remove="${product.id}" class="rounded-md px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50" aria-label="Remove ${product.name} from order">Remove</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function renderInventory() {
+        inventoryElement.innerHTML = products.map((product) => `
+          <div class="flex flex-wrap items-center justify-between gap-3 py-4">
+            <div class="min-w-36">
+              <p class="font-semibold text-stone-800">${product.name}</p>
+              <p class="mt-1 text-sm text-stone-500">Available: <span class="font-bold text-emerald-900">${inventory[product.id]}</span></p>
+            </div>
+            <form data-stock-form="${product.id}" class="flex items-center gap-2">
+              <label class="sr-only" for="stock-${product.id}">Quantity of ${product.name} to add</label>
+              <input id="stock-${product.id}" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="Qty" required class="min-h-10 w-20 rounded-lg border border-stone-200 px-3 text-sm" />
+              <button type="submit" class="min-h-10 rounded-lg border border-emerald-800 px-3 text-sm font-bold text-emerald-900 transition hover:bg-emerald-50">Add stock</button>
+            </form>
+          </div>
+        `).join("");
+      }
+
+      function updateFulfillmentFields() {
+        const isDelivery = document.getElementById("fulfillment-method").value === "Delivery";
+        const addressFields = document.getElementById("delivery-address-fields");
+        const addressInput = document.getElementById("delivery-address");
+        addressFields.hidden = !isDelivery;
+        addressInput.required = isDelivery;
+        document.getElementById("pickup-instructions").hidden = isDelivery;
+      }
+
+      function renderReceipt(order) {
+        document.getElementById("receipt-order-number").textContent = order.orderNumber;
+        document.getElementById("receipt-date").textContent = new Date().toLocaleString("en-PH", {
+          dateStyle: "medium",
+          timeStyle: "short",
+        });
+        document.getElementById("receipt-customer").textContent = order.customerName;
+        document.getElementById("receipt-contact").textContent = order.contactNumber;
+        document.getElementById("receipt-payment").textContent = order.paymentMethod;
+        document.getElementById("receipt-fulfillment").textContent = order.fulfillmentMethod;
+        document.getElementById("receipt-address").textContent = order.deliveryAddress;
+        document.getElementById("receipt-address-row").classList.toggle("hidden", order.fulfillmentMethod !== "Delivery");
+        document.getElementById("receipt-pickup-row").classList.toggle("hidden", order.fulfillmentMethod !== "Pickup");
+        document.getElementById("receipt-total").textContent = money.format(order.total);
+        document.getElementById("receipt-items").innerHTML = order.items.map(({ product, quantity }) => `
+          <div class="flex items-center justify-between gap-3 py-3 text-sm">
+            <span class="text-stone-700">${product.name} × ${quantity}</span>
+            <span class="font-semibold text-stone-900">${money.format(product.price * quantity)}</span>
+          </div>
+        `).join("");
+        receiptElement.hidden = false;
+      }
+
+      menuElement.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-add]");
+        if (!button) return;
+        const product = products.find((item) => item.id === button.dataset.add);
+        if (!product) return;
+        const quantity = Number(document.getElementById(`quantity-${product.id}`).value);
+        if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > inventory[product.id] - (cart[product.id] || 0)) {
+          showMessage("That quantity isn’t available. Please choose a smaller quantity.", true);
+          return;
+        }
+        cart[product.id] = (cart[product.id] || 0) + quantity;
+        receiptElement.hidden = true;
+        renderCart();
+        showMessage(`${quantity} ${product.name} added to your order.`, false);
+      });
+
+      cartElement.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-remove]");
+        if (!button) return;
+        delete cart[button.dataset.remove];
+        receiptElement.hidden = true;
+        renderCart();
+      });
+
+      inventoryElement.addEventListener("submit", (event) => {
+        const form = event.target.closest("[data-stock-form]");
+        if (!form) return;
+        event.preventDefault();
+        const productId = form.dataset.stockForm;
+        const product = products.find((item) => item.id === productId);
+        const amount = Number(new FormData(form).get("quantity"));
+        if (!product || !Number.isSafeInteger(amount) || amount < 1 || inventory[productId] + amount > Number.MAX_SAFE_INTEGER) {
+          showMessage("Enter a valid whole number of stock to add.", true);
+          return;
+        }
+        const nextInventory = { ...inventory, [productId]: inventory[productId] + amount };
+        if (saveInventory(nextInventory)) {
+          renderMenu();
+          renderInventory();
+          showMessage(`Added ${amount} ${product.name} to stock.`, false);
+        }
+      });
+
+      checkoutForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const customerName = document.getElementById("customer-name").value.trim();
+        if (!customerName) {
+          showMessage("Enter the customer name to place this order.", true);
+          document.getElementById("customer-name").focus();
+          return;
+        }
+        const contactNumber = document.getElementById("customer-contact").value.trim();
+        if (!contactNumber) {
+          showMessage("Enter a contact number for this order.", true);
+          document.getElementById("customer-contact").focus();
+          return;
+        }
+        const fulfillmentMethod = document.getElementById("fulfillment-method").value;
+        const deliveryAddress = document.getElementById("delivery-address").value.trim();
+        if (fulfillmentMethod === "Delivery" && !deliveryAddress) {
+          showMessage("Enter the complete delivery address.", true);
+          document.getElementById("delivery-address").focus();
+          return;
+        }
+        const orderItems = products
+          .filter((product) => cart[product.id] > 0)
+          .map((product) => ({ product, quantity: cart[product.id] }));
+        if (orderItems.length === 0) {
+          showMessage("Add at least one menu item before placing an order.", true);
+          return;
+        }
+        const nextInventory = { ...inventory };
+        for (const { product, quantity } of orderItems) {
+          if (quantity > nextInventory[product.id]) {
+            showMessage("There is not enough stock to complete this order. Please review your quantities.", true);
+            return;
+          }
+          nextInventory[product.id] -= quantity;
+        }
+        if (!saveInventory(nextInventory)) return;
+        const orderTotal = orderItems.reduce((sum, { product, quantity }) => sum + product.price * quantity, 0);
+        renderReceipt({
+          orderNumber: `GB-${Date.now().toString(36).toUpperCase()}`,
+          customerName,
+          contactNumber,
+          paymentMethod: document.getElementById("payment-method").value,
+          fulfillmentMethod,
+          deliveryAddress,
+          items: orderItems,
+          total: orderTotal,
+        });
+        cart = {};
+        renderMenu();
+        renderCart();
+        renderInventory();
+        showMessage(`Order placed for ${customerName}. The customer receipt is ready below.`, false);
+        receiptElement.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("print-receipt").addEventListener("click", () => window.print());
+      document.getElementById("fulfillment-method").addEventListener("change", updateFulfillmentFields);
+      ownerViewToggle.addEventListener("click", () => {
+        const opening = inventorySection.hidden;
+        inventorySection.hidden = !opening;
+        ownerViewToggle.setAttribute("aria-expanded", String(opening));
+        ownerViewToggle.textContent = opening ? "Hide owner view" : "Owner view";
+        orderInventoryGrid.classList.toggle("max-w-3xl", !opening);
+        orderInventoryGrid.classList.toggle("max-w-7xl", opening);
+        orderInventoryGrid.classList.toggle("lg:grid-cols-[1.05fr_0.95fr]", opening);
+        if (opening) inventorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      loadInventory();
+      updateFulfillmentFields();
+      renderMenu();
+      renderCart();
+      renderInventory();
+    </script>
   </body>
 </html>
