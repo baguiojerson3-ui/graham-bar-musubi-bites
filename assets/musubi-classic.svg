@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="spam" x2="0" y2="1">
+      <stop stop-color="#d4773e"/>
+      <stop offset="1" stop-color="#8f3823"/>
+    </linearGradient>
+    <linearGradient id="rice" x2="0" y2="1">
+      <stop stop-color="#fffef8"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" rx="28" fill="#fff4e3"/>
+  <ellipse cx="240" cy="274" rx="166" ry="19" fill="#dfc9a8"/>
+  <rect x="94" y="115" width="292" height="150" rx="24" fill="url(#rice)" stroke="#d8cbb5" stroke-width="5"/>
+  <rect x="94" y="183" width="292" height="58" fill="#19201c"/>
+  <rect x="117" y="94" width="246" height="95" rx="20" fill="url(#spam)" stroke="#75311e" stroke-width="5"/>
+  <path d="M140 123c54-21 139-22 193-4" fill="none" stroke="#f0aa69" stroke-linecap="round" stroke-width="9"/>
+  <rect x="203" y="183" width="76" height="82" fill="#101613"/>
+  <g fill="#fff" opacity=".8">
+    <ellipse cx="126" cy="250" rx="8" ry="4"/><ellipse cx="157" cy="253" rx="8" ry="4"/><ellipse cx="190" cy="251" rx="8" ry="4"/>
+    <ellipse cx="293" cy="252" rx="8" ry="4"/><ellipse cx="325" cy="250" rx="8" ry="4"/><ellipse cx="356" cy="253" rx="8" ry="4"/>
+  </g>
+</svg>
