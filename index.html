@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Order graham treats and musubi bites from Graham Bar and Musubi Bites."
+      content="Order graham treats and musubi bites from Grahambar and Musubi Bites."
     />
-    <title>Graham Bar &amp; Musubi Bites | Menu &amp; Orders</title>
+    <title>Grahambar &amp; Musubi Bites | Menu &amp; Orders</title>
     <link rel="icon" type="image/jpeg" href="assets/musubi-bites-logo.jpg" />
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -21,6 +21,10 @@
         background-size: cover;
       }
       :focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+      .review-star input:focus-visible + span {
         outline: 3px solid #f59e0b;
         outline-offset: 3px;
       }
@@ -55,7 +59,7 @@
         <a
           href="#home"
           class="order-1 flex items-center gap-3"
-          aria-label="Graham Bar and Musubi Bites home"
+          aria-label="Grahambar and Musubi Bites home"
         >
           <img
             src="assets/musubi-bites-logo.jpg"
@@ -64,7 +68,7 @@
           />
           <span>
             <span class="block text-base font-extrabold tracking-tight text-emerald-950 sm:text-lg">
-              Graham Bar <span class="text-orange-500">&amp;</span>
+              Grahambar <span class="text-orange-500">&amp;</span>
             </span>
             <span class="block text-xs font-medium tracking-wide text-stone-500">MUSUBI BITES</span>
           </span>
@@ -131,10 +135,35 @@
           </div>
           <p class="text-sm text-stone-500">Prices are shown in Philippine pesos. Select a quantity to order.</p>
         </div>
-        <div
-          id="menu-items"
-          class="mt-6 grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-3"
-        ></div>
+        <div class="mt-6 flex flex-col gap-6">
+          <figure class="mx-auto w-full max-w-[900px] overflow-hidden rounded-3xl border border-orange-100 bg-[#fffdf8] shadow-sm">
+            <header class="bg-emerald-950 px-6 py-7 text-center text-white sm:px-10">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">Small bites, big happiness</p>
+              <h3 class="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Grahambar &amp; Musubi Bites</h3>
+              <p class="mt-2 inline-flex rounded-full bg-orange-400 px-5 py-1.5 text-sm font-extrabold uppercase tracking-[0.16em] text-emerald-950">Menu</p>
+            </header>
+            <div class="grid gap-8 p-5 sm:p-8 md:grid-cols-2">
+              <section aria-labelledby="poster-musubi-title">
+                <h4 id="poster-musubi-title" class="border-b-2 border-orange-200 pb-2 text-lg font-extrabold uppercase tracking-wide text-orange-700">Spam Musubi</h4>
+                <ul class="mt-3 space-y-3">
+                  <li class="flex items-center gap-3 border-b border-orange-100 pb-3"><img src="assets/musubi-photo.jpg" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover" /><span class="min-w-0 flex-1 font-bold text-stone-800">Classic Spam Musubi</span><span class="shrink-0 rounded-full bg-orange-100 px-3 py-1.5 font-extrabold text-emerald-950">₱50</span></li>
+                  <li class="flex items-center gap-3 border-b border-orange-100 pb-3"><img src="assets/musubi-photo.jpg" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover" /><span class="min-w-0 flex-1 font-bold text-stone-800">Teriyaki Spam Musubi</span><span class="shrink-0 rounded-full bg-orange-100 px-3 py-1.5 font-extrabold text-emerald-950">₱55</span></li>
+                  <li class="flex items-center gap-3"><img src="assets/musubi-photo.jpg" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover" /><span class="min-w-0 flex-1 font-bold text-stone-800">Cheesy Spam Musubi</span><span class="shrink-0 rounded-full bg-orange-100 px-3 py-1.5 font-extrabold text-emerald-950">₱60</span></li>
+                </ul>
+              </section>
+              <section aria-labelledby="poster-graham-title">
+                <h4 id="poster-graham-title" class="border-b-2 border-orange-200 pb-2 text-lg font-extrabold uppercase tracking-wide text-orange-700">Graham Bars</h4>
+                <ul class="mt-3 space-y-3">
+                  <li class="flex items-center gap-3 border-b border-orange-100 pb-3"><img src="assets/graham-photo.jpg" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover" /><span class="min-w-0 flex-1 font-bold text-stone-800">Classic Graham Bar</span><span class="shrink-0 rounded-full bg-orange-100 px-3 py-1.5 font-extrabold text-emerald-950">₱30</span></li>
+                  <li class="flex items-center gap-3 border-b border-orange-100 pb-3"><img src="assets/graham-photo.jpg" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover" /><span class="min-w-0 flex-1 font-bold text-stone-800">Choco Graham Bar</span><span class="shrink-0 rounded-full bg-orange-100 px-3 py-1.5 font-extrabold text-emerald-950">₱35</span></li>
+                  <li class="flex items-center gap-3"><img src="assets/graham-photo.jpg" alt="" class="h-16 w-16 shrink-0 rounded-xl object-cover" /><span class="min-w-0 flex-1 font-bold text-stone-800">Ube Graham Bar</span><span class="shrink-0 rounded-full bg-orange-100 px-3 py-1.5 font-extrabold text-emerald-950">₱45</span></li>
+                </ul>
+              </section>
+            </div>
+            <figcaption class="sr-only">Grahambar and Musubi Bites menu with prices in Philippine pesos.</figcaption>
+          </figure>
+          <div id="menu-items" class="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
       </section>
 
       <div id="order-inventory-grid" class="mx-auto mt-12 grid w-full max-w-3xl gap-8">
@@ -262,7 +291,7 @@
         <div class="flex flex-col items-center border-b border-dashed border-stone-300 pb-6 text-center">
           <img src="assets/musubi-bites-logo.jpg" alt="" class="h-20 w-20 rounded-full border border-orange-100 object-cover" />
           <p class="mt-3 text-sm font-bold uppercase tracking-[0.16em] text-orange-600">Customer receipt</p>
-          <h2 id="receipt-title" class="mt-1 text-2xl font-extrabold text-emerald-950">Graham Bar &amp; Musubi Bites</h2>
+          <h2 id="receipt-title" class="mt-1 text-2xl font-extrabold text-emerald-950">Grahambar &amp; Musubi Bites</h2>
         </div>
         <dl class="grid gap-3 border-b border-dashed border-stone-300 py-5 text-sm sm:grid-cols-2">
           <div><dt class="text-stone-500">Order number</dt><dd id="receipt-order-number" class="mt-0.5 font-semibold text-stone-900"></dd></div>
@@ -291,19 +320,78 @@
           Print customer receipt
         </button>
       </section>
-      <footer class="py-10 text-center text-sm text-stone-500">
-        Thanks for supporting Graham Bar &amp; Musubi Bites <span aria-hidden="true">♡</span>
+      <section
+        class="mx-auto mt-12 max-w-3xl rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8"
+        aria-labelledby="review-title"
+      >
+        <p class="text-sm font-bold uppercase tracking-[0.16em] text-orange-600">Your feedback matters</p>
+        <h2 id="review-title" class="mt-1 text-2xl font-extrabold text-emerald-950">Leave a customer review</h2>
+        <p class="mt-2 text-sm leading-6 text-stone-500">Choose a star rating and share your experience. Your email app will open so you can send it to our support team.</p>
+        <form id="review-form" class="mt-5 space-y-4">
+          <div>
+            <label for="review-name" class="mb-1.5 block text-sm font-semibold text-stone-700">Your name <span class="font-normal text-stone-500">(optional)</span></label>
+            <input id="review-name" name="reviewName" type="text" maxlength="80" autocomplete="name" class="min-h-11 w-full rounded-lg border border-stone-200 px-3 text-sm focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20" placeholder="Name" />
+          </div>
+          <fieldset>
+            <legend class="mb-2 text-sm font-semibold text-stone-700">Your rating</legend>
+            <div class="flex items-center gap-1" role="radiogroup" aria-label="Choose a star rating">
+              <label class="review-star cursor-pointer text-3xl leading-none text-stone-300 transition hover:text-amber-400">
+                <input class="sr-only" type="radio" name="reviewRating" value="1" aria-label="1 star" required />
+                <span aria-hidden="true">★</span>
+              </label>
+              <label class="review-star cursor-pointer text-3xl leading-none text-stone-300 transition hover:text-amber-400">
+                <input class="sr-only" type="radio" name="reviewRating" value="2" aria-label="2 stars" />
+                <span aria-hidden="true">★</span>
+              </label>
+              <label class="review-star cursor-pointer text-3xl leading-none text-stone-300 transition hover:text-amber-400">
+                <input class="sr-only" type="radio" name="reviewRating" value="3" aria-label="3 stars" />
+                <span aria-hidden="true">★</span>
+              </label>
+              <label class="review-star cursor-pointer text-3xl leading-none text-stone-300 transition hover:text-amber-400">
+                <input class="sr-only" type="radio" name="reviewRating" value="4" aria-label="4 stars" />
+                <span aria-hidden="true">★</span>
+              </label>
+              <label class="review-star cursor-pointer text-3xl leading-none text-stone-300 transition hover:text-amber-400">
+                <input class="sr-only" type="radio" name="reviewRating" value="5" aria-label="5 stars" />
+                <span aria-hidden="true">★</span>
+              </label>
+            </div>
+          </fieldset>
+          <div>
+            <label for="review-message" class="mb-1.5 block text-sm font-semibold text-stone-700">Your review</label>
+            <textarea id="review-message" name="reviewMessage" rows="4" maxlength="1500" required class="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:border-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-800/20" placeholder="Tell us what you enjoyed..."></textarea>
+          </div>
+          <button type="submit" class="min-h-11 rounded-xl bg-emerald-900 px-5 font-bold text-white transition hover:bg-emerald-800">Send review</button>
+          <p id="review-status" class="text-sm text-stone-500" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <footer class="mt-12 rounded-t-3xl bg-emerald-950 px-6 py-10 text-emerald-50 sm:px-8">
+        <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Grahambar &amp; Musubi Bites</h2>
+            <p class="mt-2 text-sm text-emerald-100">Thanks for supporting our small business <span aria-hidden="true">♡</span></p>
+            <a href="https://www.facebook.com/profile.php?id=61590944792108" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20">Visit us on Facebook</a>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Contact &amp; support</h2>
+            <p class="mt-2 text-sm text-emerald-100">Questions about an order? Get in touch.</p>
+            <div class="mt-3 flex flex-col items-start gap-2 text-sm">
+              <a href="mailto:JersonBaguio978@gmail.com" class="font-semibold text-orange-300 underline-offset-4 hover:underline">JersonBaguio978@gmail.com</a>
+              <a href="tel:+639641955623" class="font-semibold text-orange-300 underline-offset-4 hover:underline">+63 964 195 5623</a>
+            </div>
+          </div>
+        </div>
       </footer>
     </main>
 
     <script>
       const products = [
-        { id: "classic-musubi", name: "Classic Spam Musubi", description: "Savory spam, rice, and nori in a satisfying bite.", category: "SPAM MUSUBI", price: 50, initialStock: 15 },
-        { id: "teriyaki-musubi", name: "Teriyaki Spam Musubi", description: "A sweet-savory teriyaki glazed favorite.", category: "SPAM MUSUBI", price: 55, initialStock: 10 },
-        { id: "cheesy-musubi", name: "Cheesy Spam Musubi", description: "Classic musubi with a cheesy twist.", category: "SPAM MUSUBI", price: 60, initialStock: 12 },
-        { id: "classic-graham", name: "Classic Graham Bar", description: "Creamy layers with a graham cracker crunch.", category: "GRAHAM BARS", price: 30, initialStock: 18 },
-        { id: "choco-graham", name: "Choco Graham Bar", description: "Chocolate and graham come together in a sweet bar.", category: "GRAHAM BARS", price: 35, initialStock: 12 },
-        { id: "ube-graham", name: "Ube Graham Bar", description: "A creamy ube take on a graham bar favorite.", category: "GRAHAM BARS", price: 45, initialStock: 10 },
+        { id: "classic-musubi", name: "Classic Spam Musubi", description: "Savory spam, rice, and nori in a satisfying bite.", category: "SPAM MUSUBI", price: 50, image: "assets/musubi-photo.jpg", imageAlt: "Spam musubi bites", initialStock: 15 },
+        { id: "teriyaki-musubi", name: "Teriyaki Spam Musubi", description: "A sweet-savory teriyaki glazed favorite.", category: "SPAM MUSUBI", price: 55, image: "assets/musubi-photo.jpg", imageAlt: "Spam musubi bites", initialStock: 10 },
+        { id: "cheesy-musubi", name: "Cheesy Spam Musubi", description: "Classic musubi with a cheesy twist.", category: "SPAM MUSUBI", price: 60, image: "assets/musubi-photo.jpg", imageAlt: "Spam musubi bites", initialStock: 12 },
+        { id: "classic-graham", name: "Classic Graham Bar", description: "Creamy layers with a graham cracker crunch.", category: "GRAHAM BARS", price: 30, image: "assets/graham-photo.jpg", imageAlt: "Graham bars with chocolate topping", initialStock: 18 },
+        { id: "choco-graham", name: "Choco Graham Bar", description: "Chocolate and graham come together in a sweet bar.", category: "GRAHAM BARS", price: 35, image: "assets/graham-photo.jpg", imageAlt: "Graham bars with chocolate topping", initialStock: 12 },
+        { id: "ube-graham", name: "Ube Graham Bar", description: "A creamy ube take on a graham bar favorite.", category: "GRAHAM BARS", price: 45, image: "assets/graham-photo.jpg", imageAlt: "Graham bars with chocolate topping", initialStock: 10 },
       ];
       const storageKey = "grahambar-musubi-inventory-v1";
       const defaultStock = Object.fromEntries(products.map((product) => [product.id, product.initialStock]));
@@ -374,6 +462,9 @@
           ).join("");
           return `
             <article class="flex flex-col rounded-2xl border border-orange-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <div class="h-40 overflow-hidden rounded-xl bg-orange-50">
+                <img src="${product.image}" alt="${product.imageAlt}" loading="lazy" class="h-full w-full object-cover" />
+              </div>
               <p class="text-[11px] font-bold tracking-[0.15em] text-orange-600">${product.category}</p>
               <h3 class="mt-1 text-lg font-extrabold text-emerald-950">${product.name}</h3>
               <p class="mt-1 min-h-10 text-sm leading-5 text-stone-500">${product.description}</p>
@@ -565,6 +656,40 @@
       });
 
       document.getElementById("print-receipt").addEventListener("click", () => window.print());
+      const reviewForm = document.getElementById("review-form");
+      const reviewRadios = [...reviewForm.querySelectorAll('input[name="reviewRating"]')];
+      const reviewStatus = document.getElementById("review-status");
+
+      reviewRadios.forEach((radio) => {
+        radio.addEventListener("change", () => {
+          const rating = Number(radio.value);
+          reviewRadios.forEach((option) => {
+            const star = option.nextElementSibling;
+            star.classList.toggle("text-amber-400", Number(option.value) <= rating);
+            star.classList.toggle("text-stone-300", Number(option.value) > rating);
+          });
+        });
+      });
+
+      reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(reviewForm);
+        const reviewName = String(formData.get("reviewName") || "").trim();
+        const reviewRating = String(formData.get("reviewRating"));
+        const reviewMessage = String(formData.get("reviewMessage") || "").trim();
+        const emailBody = [
+          `Name: ${reviewName || "Not provided"}`,
+          `Rating: ${reviewRating}/5 stars`,
+          "",
+          "Review:",
+          reviewMessage,
+        ].join("\n");
+        const mailto = `mailto:JersonBaguio978@gmail.com?subject=${encodeURIComponent("Customer review - Grahambar & Musubi Bites")}&body=${encodeURIComponent(emailBody)}`;
+        reviewStatus.textContent =
+          "Your email app is opening with your review. Send the email to submit it.";
+        window.location.href = mailto;
+      });
+
       document.getElementById("fulfillment-method").addEventListener("change", updateFulfillmentFields);
       ownerViewToggle.addEventListener("click", () => {
         const opening = inventorySection.hidden;
